@@ -9,7 +9,6 @@ from kivy.uix.boxlayout import BoxLayout
 from kivy.uix.button import Button
 from kivy.uix.image import Image
 from kivy.uix.label import Label
-from kivy.utils import platform
 
 from engine import Scene, BACKGROUND
 
@@ -18,7 +17,7 @@ class LilyPreview(Image):
         super().__init__(**kwargs)
         self.allow_stretch = True
         self.keep_ratio = True
-        self.texture = Texture.create(size=(60, 64), colorfmt="rgb")
+        self.texture = Texture.create(size=(360, 640), colorfmt="rgb")
         self.texture.flip_vertical()
         self.paused = False
         self.seconds = 0.0
@@ -34,7 +33,7 @@ class LilyPreview(Image):
             self.seconds += elapsed
         color, kind, emit, bloom, glow = self.scene.render(self.seconds)
         # Scene returns an RGB cell grid; upscale is handled by the GPU texture filter.
-        frame = np.ascontiguousarray(np.clip(color, 0, 255).astype(np.uint8))
+        frame = np.ascontiguousarray(np.repeat(np.repeat(np.clip(color, 0, 255).astype(np.uint8), 10, axis=0), 6, axis=1))
         self.texture.blit_buffer(frame.tobytes(), colorfmt="rgb", bufferfmt="ubyte")
         self.canvas.ask_update()
 
@@ -51,7 +50,7 @@ class GlowingLiliesApp(App):
 
     def build(self):
         root = BoxLayout(orientation="vertical", spacing=8, padding=10)
-        title = Label(text="[b]GLOWING LILIES[/b]\n[ color=ff78b7 ]Animated flower artwork[/color]",
+        title = Label(text="[b]GLOWING LILIES[/b]\n[color=ff78b7]Animated flower artwork[/color]",
                       markup=True, size_hint_y=None, height=64)
         root.add_widget(title)
         self.preview = LilyPreview()
