@@ -1,18 +1,22 @@
-# Glowing Lilies
+# Glowing Lilies — Android port
 
-The original 898-line Python animation source is preserved at `desktop/glowing_lilies.py`.
+This repository preserves the original 898-line Python renderer at `desktop/glowing_lilies.py` and contains an initial Android/Kivy port.
 
-## Original desktop run
+## Android preview
 
-Requirements: Python 3, pygame, numpy, and imageio with FFmpeg support for MP4 export.
+- Portrait interface
+- Live animated flower scene
+- Touch controls: pause/resume and reset
+- Uses the original scene-generation code in `engine.py`
 
-```bash
-python -m pip install pygame numpy "imageio[ffmpeg]"
-python desktop/glowing_lilies.py
-```
+## Build from GitHub Actions
 
-## Android port
+Push to `main` or run **Actions → Build Android APK → Run workflow**. When the workflow succeeds, download the `glowing-lilies-debug-apk` artifact and install the APK on an Android device.
 
-The original program uses pygame surfaces, pygame font rendering, NumPy pixel processing, and imageio/FFmpeg video writing. These desktop APIs cannot simply be wrapped in an APK. An Android version needs a compatible rendering/input layer and a tested Android MP4 export implementation.
+## Current limitations
 
-The Android port and APK build workflow are not yet implemented. No installable APK is available yet.
+This first Android port is a preview build. It does **not** yet include MP4 export. The original desktop MP4 writer uses imageio/FFmpeg and cannot be assumed to work inside Android. Android video encoding needs a separate, device-tested MediaCodec implementation. The APK must pass the GitHub Actions build before it is considered installable.
+
+## Original desktop version
+
+`desktop/glowing_lilies.py` is the unmodified original desktop application.
