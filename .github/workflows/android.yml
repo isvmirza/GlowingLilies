@@ -17,6 +17,11 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Check Python syntax and scene renderer
+        run: |
+          python -m pip install --upgrade pip numpy pytest
+          python -m compileall -q main.py engine.py tests
+          pytest -q
       - name: Build APK
         uses: ArtemSBulgakov/buildozer-action@v1
         with:
